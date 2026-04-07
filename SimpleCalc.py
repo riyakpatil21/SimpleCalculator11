@@ -1,11 +1,20 @@
-# Simple Calculator
+while True:
+    try:
+        num1 = float(input("Enter first number: "))
+        num2 = float(input("Enter second number: "))
+        break   # ✅ exit loop when input is valid
+    except ValueError:
+        print("Invalid input. Enter numbers only.")
 
-num1 = float(input("Enter first number: "))
-num2 = float(input("Enter second number: "))
+# Operator validation loop
+while True:
+    op = input("Choose operation (+, -, *, /): ")
+    if op in ["+", "-", "*", "/"]:
+        break
+    else:
+        print("Invalid operator! Try again.")
 
-print("Choose operation: +, -, *, /")
-op = input("Enter operator: ")
-
+# Perform operation
 if op == "+":
     print("Result:", num1 + num2)
 elif op == "-":
@@ -17,5 +26,3 @@ elif op == "/":
         print("Result:", num1 / num2)
     else:
         print("Error! Division by zero.")
-else:
-    print("Invalid operator")
